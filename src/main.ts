@@ -44,8 +44,13 @@ function noSearchDefaultPageRender() {
   });
 }
 
-const LS_DEFAULT_BANG = localStorage.getItem("default-bang") ?? "g";
-const defaultBang = bangs.find((b) => b.t === LS_DEFAULT_BANG);
+const url = new URL(window.location.href);
+const defaultBangParam = url.searchParams.get("defaultBang");
+
+const defaultBang =
+  bangs.find((b) => b.t === defaultBangParam) ??
+  bangs.find((b) => b.t === localStorage.getItem("default-bang")) ??
+  bangs.find((b) => b.t === "g");
 
 function getBangredirectUrl() {
   const url = new URL(window.location.href);
